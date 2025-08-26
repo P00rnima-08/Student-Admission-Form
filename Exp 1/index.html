@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Admission Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .form-container {
+      background: linear-gradient(135deg, #ffffff, #dfe9f3);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 480px;
+      border: 2px solid #eee;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .form-title {
+      font-size: 26px;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ff6b6b;
+      text-shadow: 1px 1px #fff;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: #6a82fb;
+      outline: none;
+      background-color: #f0f8ff;
+      box-shadow: 0 0 8px rgba(106, 130, 251, 0.6);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .checkbox-label {
+      margin-left: 8px;
+      color: #444;
+    }
+
+    .checkbox-label a {
+      color: #6a82fb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .checkbox-label a:hover {
+      text-decoration: underline;
+      color: #ff6b6b;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #6a82fb, #fc5c7d);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .submit-button:hover {
+      background: linear-gradient(90deg, #fc5c7d, #6a82fb);
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .error-message {
+      color: #e63946;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    #success-message {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #d4edda;
+      color: #155724;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2 class="form-title">🎓 Student Admission Form</h2>
+
+    <form id="admissionForm">
+      <div class="form-group">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input type="text" id="fullName" class="form-input" placeholder="John Doe">
+        <p id="fullNameError" class="error-message"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-input" placeholder="john.doe@example.com">
+        <p id="emailError" class="error-message"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+        <input type="date" id="dateOfBirth" class="form-input">
+        <p id="dateOfBirthError" class="error-message"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="course" class="form-label">Select Course</label>
+        <select id="course" class="form-select">
+          <option value="">-- Please Select --</option>
+          <option value="computer_science">Computer Science</option>
+          <option value="business_administration">Business Administration</option>
+          <option value="electrical_engineering">Electrical Engineering</option>
+          <option value="arts_humanities">Arts & Humanities</option>
+        </select>
+        <p id="courseError" class="error-message"></p>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms" class="form-checkbox">
+        <label for="terms" class="checkbox-label">
+          I agree to the <a href="#">terms and conditions</a>
+        </label>
+        <p id="termsError" class="error-message" style="margin-left: 8px;"></p>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="submit-button">🚀 Submit Admission</button>
+      </div>
+    </form>
+
+    <div id="success-message" class="hidden">
+      ✅ Form submitted successfully! We'll be in touch soon.
+    </div>
+  </div>
+
+  <script>
+    const admissionForm = document.getElementById('admissionForm');
+    const successMessage = document.getElementById('success-message');
+
+    admissionForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (validateForm()) {
+        successMessage.classList.remove('hidden');
+        admissionForm.reset();
+      } else {
+        successMessage.classList.add('hidden');
+      }
+    });
+
+    function validateForm() {
+      let isValid = true;
+
+      const fullNameInput = document.getElementById('fullName');
+      const emailInput = document.getElementById('email');
+      const dateOfBirthInput = document.getElementById('dateOfBirth');
+      const courseSelect = document.getElementById('course');
+      const termsCheckbox = document.getElementById('terms');
+
+      const fullNameError = document.getElementById('fullNameError');
+      const emailError = document.getElementById('emailError');
+      const dateOfBirthError = document.getElementById('dateOfBirthError');
+      const courseError = document.getElementById('courseError');
+      const termsError = document.getElementById('termsError');
+
+      if (fullNameInput.value.trim() === '') {
+        fullNameError.textContent = 'Full Name is required.';
+        isValid = false;
+      } else {
+        fullNameError.textContent = '';
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailInput.value.trim() === '') {
+        emailError.textContent = 'Email Address is required.';
+        isValid = false;
+      } else if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = 'Please enter a valid email address.';
+        isValid = false;
+      } else {
+        emailError.textContent = '';
+      }
+
+      const dobValue = dateOfBirthInput.value;
+      if (dobValue === '') {
+        dateOfBirthError.textContent = 'Date of Birth is required.';
+        isValid = false;
+      } else {
+        const selectedDate = new Date(dobValue);
+        const today = new Date();
+        if (selectedDate > today) {
+          dateOfBirthError.textContent = 'Date of Birth cannot be in the future.';
+          isValid = false;
+        } else {
+          dateOfBirthError.textContent = '';
+        }
+      }
+
+      if (courseSelect.value === '') {
+        courseError.textContent = 'Please select a course.';
+        isValid = false;
+      } else {
+        courseError.textContent = '';
+      }
+
+      if (!termsCheckbox.checked) {
+        termsError.textContent = 'You must agree to the terms and conditions.';
+        isValid = false;
+      } else {
+        termsError.textContent = '';
+      }
+
+      return isValid;
+    }
+  </script>
+</body>
+
+</html>
